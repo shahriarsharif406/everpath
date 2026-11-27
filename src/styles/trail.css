@@ -13,7 +13,7 @@
 * { box-sizing: border-box; }
 html { font-size: calc(100% * var(--scale)); background: var(--violet-3); }
 body { margin: 0; color: var(--text); font: 1rem/1.6 var(--body); min-height: 100vh; overflow-x: hidden;
-  background: linear-gradient(180deg, #4C1FB8 0%, #FF5A8A 45%, #FFB48A 75%, #19B8C9 100%) fixed; }
+  background: linear-gradient(180deg, #14264d 0%, #6b4a7a 40%, #f0a06a 72%, #1d5560 100%) fixed; }
 main, .top, .foot { max-width: 780px; margin: 0 auto; padding: 0 1.1rem; position: relative; z-index: 1; }
 main { padding-bottom: 3rem; }
 .skip { position: absolute; left: -999px; } .skip:focus { left: 8px; top: 8px; background: var(--sun); color: var(--ink); padding: .5rem 1rem; z-index: 9; }
@@ -210,3 +210,11 @@ textarea { background: #fff; border: 2.5px solid var(--ink); color: var(--ink); 
 }
 h1[tabindex="-1"]:focus { outline: none; }
 @media (max-width: 859px) { .homeHero .heroText { max-width: 300px; padding: .7rem .9rem .8rem; } .homeHero .heroText .display { font-size: 1.35rem; } .heroCta { margin-top: .5rem; } }
+
+/* compact headline chip: the scene is the hero, not the card */
+.homeHero .heroText { max-width: none; width: fit-content; padding: .45rem 1rem; border-radius: 18px; box-shadow: 0 4px 0 var(--ink); }
+.homeHero .heroText .display { font-size: clamp(1.05rem, 1.8vw, 1.4rem); white-space: nowrap; }
+.homeHero .heroText .hint.light { display: none; }
+.actionBar { padding: .5rem; }
+@media (max-width: 859px) { .homeHero .heroText { max-width: 100%; } .homeHero .heroText .display { font-size: 1.05rem; white-space: normal; } }
+h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
