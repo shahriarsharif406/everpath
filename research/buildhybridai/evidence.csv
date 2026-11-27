@@ -1,10 +1,16 @@
 id,source,finding,status,decision
-E01,https://firebasehybridaihackathon.devpost.com/rules,"Deadline Nov 30 2PM PT; 4 equal criteria 1-5; repo must call Firebase AI Logic at runtime; Apache preferred; video <=3min",Verified (read in Chrome 2026-11-26),Keep
-E02,https://firebasehybridaihackathon.devpost.com/rules,"Government-agency employees ineligible where sponsor sees conflict of interest",Verified text; applicability Unverified,User must check
-E03,https://developer.chrome.com/docs/ai/get-started,"Chrome on-device: 22GB disk; GPU>4GB VRAM or 16GB RAM+4 cores; languages en/es/ja/de/fr from Chrome 149",Verified,Bangla via templates
-E04,https://firebase.google.com/docs/ai-logic/hybrid/web/get-started.md.txt,"SDK >=12.5.0; Chrome desktop 139+; App Check auto-enforced from early July 2026",Verified,Keep
-E05,https://cdc.gov/eis-conference/php/media-resources/emergency-preparedness-behaviors-among-adults.html,"Adults with disabilities: nowhere to go 26% vs 15%; cost concern 20% vs 14%",Verified,Use in README
-E06,https://developer.chrome.com/blog/ai-challenge-winners-2025,"Best hybrid winners need clear reason for hybrid; accessibility apps won other categories",Verified,Emphasise why-hybrid
-E07,https://www.gfdrr.org/en/Guidelines-persons-with-disabilities,"EU guidelines + Personal Emergency Plan template exist",Verified,Use as source pack
+E01,https://firebasehybridaihackathon.devpost.com/rules,Deadline Nov 30 2PM PT; 4 equal criteria 1-5; repo must call Firebase AI Logic at runtime; Apache preferred; video <=3min,Verified (read in Chrome 2026-11-26),Keep
+E02,https://firebasehybridaihackathon.devpost.com/rules,Government-agency employees ineligible where sponsor sees conflict of interest,Verified text; applicability Unverified,User must check
+E03,https://developer.chrome.com/docs/ai/get-started,Chrome on-device: 22GB disk; GPU>4GB VRAM or 16GB RAM+4 cores; languages en/es/ja/de/fr from Chrome 149,Verified,Bangla via templates
+E04,https://firebase.google.com/docs/ai-logic/hybrid/web/get-started.md.txt,SDK >=12.5.0; Chrome desktop 139+; App Check auto-enforced from early July 2026,Verified,Keep
+E05,https://cdc.gov/eis-conference/php/media-resources/emergency-preparedness-behaviors-among-adults.html,Adults with disabilities: nowhere to go 26% vs 15%; cost concern 20% vs 14%,Verified,Use in README
+E06,https://developer.chrome.com/blog/ai-challenge-winners-2025,Best hybrid winners need clear reason for hybrid; accessibility apps won other categories,Verified,Emphasise why-hybrid
+E07,https://www.gfdrr.org/en/Guidelines-persons-with-disabilities,EU guidelines + Personal Emergency Plan template exist,Verified,Use as source pack
 E08,github.com/KLe518314/hybridnotes and others,"Peer entries exist (notes, 3D slotting, event handover)",Verified,No direct overlap seen
 E09,own scoring,"~76/100 with on-device clip, ~68 without",Inferred,Conditional go
+E11,https://firebasehybridaihackathon.devpost.com/,"Overview: criteria wording, multi-platform note, hosted URL encouraged",Idea must be creative and non-obvious; Design = complete product; one judge listed,Verified,Drives additions 1-2
+E12,https://firebasehybridaihackathon.devpost.com/rules,"Rules: tie-break order, free testing to Dec 16, AI voiceover not addressed",Tie-break starts with Technological Implementation; judges may use AI analysis,Verified,Disclose AI voiceover; add quota guard
+E13,https://firebase.google.com/docs/ai-logic/hybrid/web/get-started,Hybrid web docs,"On-device: text, JPEG/PNG image (9216 tokens), enum/JSON, streaming; no chat/tools/audio",Verified,Photo check feasible on device
+E14,https://developer.chrome.com/blog/ai-challenge-winners-2025,Chrome Built-in AI Challenge 2025 winners,Best hybrid = Trail (offline companion); separate Best multimodal award; AAC Board AI won Most helpful,Verified,Offline+accessibility+clear hybrid reason wins; multimodal valued
+E15,https://firebasehybridaihackathon.devpost.com/updates,Organizer updates,Submit draft early; repo public + license; confirm teammates,Verified,Checklist
+E16,"App Store/dev.to searches (Gridsend, OffGrid, Prepper AI, Flood Ready Yala)",Offline survival AI competitors,Chat/RAG style; none validated-selector or disability-personalised found,Inferred,Differentiation; not a uniqueness claim
