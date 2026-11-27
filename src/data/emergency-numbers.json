@@ -1,0 +1,21 @@
+{
+  "_note": "Verify with an official source before relying on these. verifiedOn stays null until a human has checked each number.",
+  "verifiedOn": null,
+  "byCountry": {
+    "BD": { "numbers": ["999"], "name": "Bangladesh" },
+    "US": { "numbers": ["911"], "name": "United States" },
+    "CA": { "numbers": ["911"], "name": "Canada" },
+    "GB": { "numbers": ["999", "112"], "name": "United Kingdom" },
+    "DE": { "numbers": ["112"], "name": "Germany" },
+    "FR": { "numbers": ["112"], "name": "France" },
+    "NL": { "numbers": ["112"], "name": "Netherlands" },
+    "BE": { "numbers": ["112"], "name": "Belgium" },
+    "ES": { "numbers": ["112"], "name": "Spain" },
+    "IT": { "numbers": ["112"], "name": "Italy" },
+    "AT": { "numbers": ["112"], "name": "Austria" },
+    "IE": { "numbers": ["112", "999"], "name": "Ireland" },
+    "PL": { "numbers": ["112"], "name": "Poland" },
+    "SE": { "numbers": ["112"], "name": "Sweden" }
+  },
+  "byRegion": { "BD": ["999"], "EU": ["112"], "US": ["911"], "UK": ["999", "112"] }
+}

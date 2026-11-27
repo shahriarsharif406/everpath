@@ -1,0 +1,11 @@
+{
+  "heatwave.title": "Heatwave plan",
+  "heatwave.follow-heat-warnings.default": "Follow official heat warnings and health advice. This plan supports, but does not replace, them.",
+  "heatwave.follow-heat-warnings.simple": "Listen to official heat warnings. Do what they say first.",
+  "heatwave.cool-space-water.default": "Find a cool place you can reach and stay in, and keep drinking water. Ask your doctor or pharmacist whether any of your medicines or equipment need extra care in the heat.",
+  "heatwave.cool-space-water.simple": "Stay somewhere cool. Drink water often. Ask your doctor about your medicines.",
+  "heatwave.cool-space-water.why": "Heat is more dangerous for some people and some medicines. A doctor can tell you what applies to you.",
+  "heatwave.power-for-cooling.default": "If your cooling or equipment needs power, charge devices and plan what you will do if the power fails during the heat.",
+  "heatwave.check-in-helper.default": "Check in with a helper at least once a day during the heatwave. Tell them at once if you feel dizzy, confused or very unwell, and call emergency services if it is serious.",
+  "heatwave.check-in-helper.alone": "You live alone. Agree a time each day to message a helper. If you do not reply, they should check on you."
+}

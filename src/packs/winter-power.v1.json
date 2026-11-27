@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "id": "winter-power",
+  "hazard": "winter-power",
+  "version": "1.0.0",
+  "regions": [
+    "EU",
+    "US",
+    "UK"
+  ],
+  "languages": [
+    "en",
+    "bn"
+  ],
+  "title": {
+    "textKey": "winter-power.title"
+  },
+  "disclaimerKey": "common.disclaimer.official",
+  "sources": [
+    {
+      "id": "src-ready-winter",
+      "authority": "FEMA / Ready.gov",
+      "title": "Winter weather and power outages (TODO-verify)",
+      "url": "TODO-verify: https://www.ready.gov/... (winter weather / power outage pages)",
+      "country": "US",
+      "licenceNote": "Paraphrased; not quoted"
+    },
+    {
+      "id": "src-ready-disability",
+      "authority": "FEMA / Ready.gov",
+      "title": "People with disabilities (TODO-verify)",
+      "url": "TODO-verify: https://www.ready.gov/... (disability page)",
+      "country": "US",
+      "licenceNote": "Paraphrased; not quoted"
+    },
+    {
+      "id": "src-uk-gov-prepare",
+      "authority": "UK Government (gov.uk)",
+      "title": "Prepare for emergencies / power cuts (TODO-verify)",
+      "url": "TODO-verify: https://www.gov.uk/... (prepare for emergencies page)",
+      "country": "GB",
+      "licenceNote": "Paraphrased; not quoted"
+    },
+    {
+      "id": "src-de-bbk-vorsorge",
+      "authority": "Bundesamt für Bevölkerungsschutz und Katastrophenhilfe (BBK)",
+      "title": "Notfallvorsorge / Stromausfall (TODO-verify)",
+      "url": "TODO-verify: https://www.bbk.bund.de/... (Stromausfall page)",
+      "country": "DE",
+      "licenceNote": "Paraphrased; not quoted"
+    },
+    {
+      "id": "src-ifrc",
+      "authority": "Red Cross / Red Crescent (IFRC or national society)",
+      "title": "TODO-verify (preparedness guidance)",
+      "url": "TODO-verify: (official Red Cross / Red Crescent page)",
+      "country": "INT",
+      "licenceNote": "Paraphrased; not quoted"
+    }
+  ],
+  "steps": [
+    {
+      "id": "follow-official-weather",
+      "phase": "T-48h",
+      "priority": "critical",
+      "mandatory": true,
+      "fixedOrder": true,
+      "variants": [
+        {
+          "id": "default",
+          "textKey": "winter-power.follow-official-weather.default"
+        },
+        {
+          "id": "simple",
+          "textKey": "winter-power.follow-official-weather.simple",
+          "appliesIf": [
+            "Cognitive_SimpleLanguage"
+          ]
+        },
+        {
+          "id": "deaf",
+          "textKey": "winter-power.follow-official-weather.deaf",
+          "appliesIf": [
+            "Hearing_Deaf"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "src-ready-winter",
+        "src-uk-gov-prepare",
+        "src-de-bbk-vorsorge"
+      ],
+      "version": "1.0.0",
+      "expiresOn": "2027-05-27",
+      "reviewStatus": "pending-verification"
+    },
+    {
+      "id": "power-cut-devices",
+      "phase": "T-24h",
+      "priority": "critical",
+      "mandatory": true,
+      "fixedOrder": false,
+      "appliesIf": [
+        "Device_Ventilator",
+        "Device_Oxygen",
+        "Device_DialysisHome",
+        "Device_PoweredWheelchair",
+        "Device_OtherPowered"
+      ],
+      "variants": [
+        {
+          "id": "default",
+          "textKey": "winter-power.power-cut-devices.default"
+        },
+        {
+          "id": "ventilator",
+          "textKey": "winter-power.power-cut-devices.ventilator",
+          "appliesIf": [
+            "Device_Ventilator"
+          ]
+        }
+      ],
+      "explanationKeys": [
+        "winter-power.power-cut-devices.why"
+      ],
+      "sourceIds": [
+        "src-ready-winter",
+        "src-ready-disability",
+        "src-uk-gov-prepare"
+      ],
+      "version": "1.0.0",
+      "expiresOn": "2027-05-27",
+      "reviewStatus": "pending-verification"
+    },
+    {
+      "id": "keep-warm-supplies",
+      "phase": "T-24h",
+      "priority": "high",
+      "mandatory": false,
+      "fixedOrder": false,
+      "variants": [
+        {
+          "id": "default",
+          "textKey": "winter-power.keep-warm-supplies.default"
+        },
+        {
+          "id": "simple",
+          "textKey": "winter-power.keep-warm-supplies.simple",
+          "appliesIf": [
+            "Cognitive_SimpleLanguage"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "src-ready-winter",
+        "src-uk-gov-prepare",
+        "src-de-bbk-vorsorge"
+      ],
+      "version": "1.0.0",
+      "expiresOn": "2027-05-27",
+      "reviewStatus": "pending-verification"
+    },
+    {
+      "id": "warm-place-decision",
+      "phase": "T-6h",
+      "priority": "critical",
+      "mandatory": true,
+      "fixedOrder": false,
+      "appliesIf": [
+        "Device_Ventilator",
+        "Device_Oxygen",
+        "Device_DialysisHome",
+        "Device_PoweredWheelchair",
+        "Device_OtherPowered",
+        "Alone_Yes",
+        "Mobility_WheelchairManual",
+        "Mobility_WheelchairPowered",
+        "Mobility_Walker",
+        "Mobility_LimitedStairs"
+      ],
+      "variants": [
+        {
+          "id": "default",
+          "textKey": "winter-power.warm-place-decision.default"
+        }
+      ],
+      "sourceIds": [
+        "src-ready-winter",
+        "src-ready-disability"
+      ],
+      "version": "1.0.0",
+      "expiresOn": "2027-05-27",
+      "reviewStatus": "pending-verification"
+    },
+    {
+      "id": "no-fuel-indoors",
+      "phase": "now",
+      "priority": "critical",
+      "mandatory": true,
+      "fixedOrder": true,
+      "variants": [
+        {
+          "id": "default",
+          "textKey": "winter-power.no-fuel-indoors.default"
+        },
+        {
+          "id": "simple",
+          "textKey": "winter-power.no-fuel-indoors.simple",
+          "appliesIf": [
+            "Cognitive_SimpleLanguage"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "src-ready-winter",
+        "src-de-bbk-vorsorge",
+        "src-uk-gov-prepare"
+      ],
+      "version": "1.0.0",
+      "expiresOn": "2027-05-27",
+      "reviewStatus": "pending-verification"
+    },
+    {
+      "id": "after-power-returns",
+      "phase": "after",
+      "priority": "high",
+      "mandatory": false,
+      "fixedOrder": false,
+      "variants": [
+        {
+          "id": "default",
+          "textKey": "winter-power.after-power-returns.default"
+        }
+      ],
+      "sourceIds": [
+        "src-ready-winter",
+        "src-ifrc"
+      ],
+      "version": "1.0.0",
+      "expiresOn": "2027-05-27",
+      "reviewStatus": "pending-verification"
+    }
+  ],
+  "publishedOn": "2026-11-27",
+  "reviewDueOn": "2027-05-27"
+}

@@ -1,0 +1,15 @@
+{
+  "winter-power.title": "Winter storm and power-cut plan",
+  "winter-power.follow-official-weather.default": "Follow official weather warnings and the instructions of the authorities. This plan supports, but does not replace, them.",
+  "winter-power.follow-official-weather.simple": "Listen to official weather warnings. Do what they say first.",
+  "winter-power.follow-official-weather.deaf": "Turn on text and visual alerts on your phone. Ask a helper to message you official warnings.",
+  "winter-power.power-cut-devices.default": "Charge every device you depend on and your phone. Ask your power or device supplier whether there is a register or priority help for customers who rely on medical equipment, if that exists where you live.",
+  "winter-power.power-cut-devices.ventilator": "Charge your ventilator and every spare battery. Tell your supplier now that you may lose power. Agree with a helper where you will go if the power stays off.",
+  "winter-power.power-cut-devices.why": "A power cut can stop equipment that keeps you safe. Preparing before the storm leaves more choices.",
+  "winter-power.keep-warm-supplies.default": "Gather warm blankets, extra clothes, a torch, batteries, water, food that needs no cooking and your medicines for several days.",
+  "winter-power.keep-warm-supplies.simple": "Get blankets, warm clothes, a torch, water, food and your medicines ready.",
+  "winter-power.warm-place-decision.default": "If your home may lose heat or power and you rely on equipment, go early with a helper to a warm place that has power. Do not wait until roads are bad.",
+  "winter-power.no-fuel-indoors.default": "Never use a generator, barbecue, camping stove or fuel heater inside a home or garage. They can release carbon monoxide, which is deadly.",
+  "winter-power.no-fuel-indoors.simple": "Never use a generator, barbecue or fuel heater inside. The air can become deadly.",
+  "winter-power.after-power-returns.default": "When power returns, check your equipment before you rely on it. Recharge all batteries and tell your helper how you are."
+}
