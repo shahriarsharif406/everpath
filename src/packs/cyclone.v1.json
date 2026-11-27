@@ -21,8 +21,8 @@
     {
       "id": "src-bd-cpp",
       "authority": "Cyclone Preparedness Programme (CPP), Bangladesh",
-      "title": "TODO-verify (CPP guidance page or leaflet)",
-      "url": "TODO-verify: (official CPP / Ministry of Disaster Management and Relief page)",
+      "title": "Bangladesh Red Crescent Society: Cyclone Preparedness Programme (CPP)",
+      "url": "https://bdrcs.org/cyclone-preparedness-programm-cpp/",
       "country": "BD",
       "licenceNote": "Paraphrased; not quoted"
     },
@@ -37,8 +37,8 @@
     {
       "id": "src-ready-disability",
       "authority": "FEMA / Ready.gov",
-      "title": "People with disabilities (TODO-verify)",
-      "url": "TODO-verify: https://www.ready.gov/... (disability page)",
+      "title": "Ready.gov: People with Disabilities",
+      "url": "https://www.ready.gov/disability",
       "country": "US",
       "licenceNote": "Paraphrased; not quoted"
     },

@@ -21,16 +21,16 @@
     {
       "id": "src-who-heat",
       "authority": "World Health Organization (WHO)",
-      "title": "Heat and health (TODO-verify)",
-      "url": "TODO-verify: https://www.who.int/... (heat and health fact sheet)",
+      "title": "WHO: Climate change, heat and health (fact sheet)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health",
       "country": "INT",
       "licenceNote": "Paraphrased; not quoted"
     },
     {
       "id": "src-ready-heat",
       "authority": "FEMA / Ready.gov",
-      "title": "Extreme heat (TODO-verify)",
-      "url": "TODO-verify: https://www.ready.gov/... (extreme heat page)",
+      "title": "Ready.gov: Extreme Heat",
+      "url": "https://www.ready.gov/heat",
       "country": "US",
       "licenceNote": "Paraphrased; not quoted"
     },
