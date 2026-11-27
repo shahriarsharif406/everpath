@@ -1,6 +1,7 @@
 import { saveAndPlan, saveProfileOnly, profile } from "../../services/state";
 import type { MedicalDevice, UserProfile } from "../../types";
 import { tr } from "../i18n-hook";
+import { HomeCheck } from "../components/homecheck";
 
 const CHARGE = ["wall", "car", "solar", "hand-crank"] as const;
 const BACKUP = ["spare-battery", "car-charger", "generator", "power-bank", "none"] as const;
@@ -30,6 +31,7 @@ export function Me() {
         ))}
         <button class="opt" onClick={() => save({ ...p, contacts: [...p.contacts, { name: "", phone: "" }] })}>+ {tr("me.add")}</button>
       </div>
+      <HomeCheck />
       {p.devices.length > 0 && (
         <div class="card stack">
           <h2>{tr("me.devices")}</h2>

@@ -27,6 +27,8 @@ export interface UserProfile {
   };
   devices: MedicalDevice[];
   home: { floor: number; liftAvailable: boolean; livesAlone: boolean; pets: boolean };
+  /** Tags the user CONFIRMED after a photo or checklist review (closed list, see core/homecheck.ts). The photo itself is never stored. */
+  homeCheck?: { tags: string[]; checkedAt: string; method: "photo-on-device" | "photo-cloud" | "checklist" };
   contacts: { name: string; phone: string; relation?: string }[];   // LOCAL ONLY
   notes?: string;                   // LOCAL ONLY free text; never in any prompt
   consent: { cloudAi: boolean; analytics: boolean; decidedAt: string };
@@ -138,7 +140,7 @@ export interface PrivacyLedgerEntry {
 
 export interface AlertSignal {
   id: string;
-  source: "TEST" | "MANUAL";        // real feeds out of scope; UI shows "TEST — not a real warning"
+  source: "TEST" | "MANUAL" | "READER";        // real feeds out of scope; UI shows "TEST — not a real warning"
   hazard: HazardType;
   region: Region;
   phase: Phase;

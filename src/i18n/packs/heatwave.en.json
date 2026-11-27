@@ -7,5 +7,12 @@
   "heatwave.cool-space-water.why": "Heat is more dangerous for some people and some medicines. A doctor can tell you what applies to you.",
   "heatwave.power-for-cooling.default": "If your cooling or equipment needs power, charge devices and plan what you will do if the power fails during the heat.",
   "heatwave.check-in-helper.default": "Check in with a helper at least once a day during the heatwave. Tell them at once if you feel dizzy, confused or very unwell, and call emergency services if it is serious.",
-  "heatwave.check-in-helper.alone": "You live alone. Agree a time each day to message a helper. If you do not reply, they should check on you."
+  "heatwave.check-in-helper.alone": "You live alone. Agree a time each day to message a helper. If you do not reply, they should check on you.",
+  "heatwave.fix-home.default": "Fix the hazards you found in your home check. Start with the one on your way out.",
+  "heatwave.fix-home.narrow": "A doorway looks narrow for your wheelchair or walker. Measure it. Ask a helper how you would get out if it is blocked, and tell them now.",
+  "heatwave.fix-home.step": "There is a step or stairs at your exit. Ask a helper now to bring a ramp or to help you down, and agree who will do it.",
+  "heatwave.fix-home.clutter": "Clear the way from your bed or chair to the door. Keep it free of boxes and furniture.",
+  "heatwave.fix-home.rug": "Remove or fix loose rugs, mats and cables on your path so you cannot trip.",
+  "heatwave.fix-home.heavy": "Move heavy things from high shelves to low ones, away from where you sit or sleep.",
+  "heatwave.fix-home.glass": "Move your bed or chair away from large windows and glass, or ask a helper to help you."
 }

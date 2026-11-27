@@ -20,5 +20,12 @@
   "cyclone.shelter-in-place.default": "If you cannot leave, go to the strongest inner room, away from windows and doors. Stay there until officials say it is safe.",
   "cyclone.shelter-in-place.simple": "If you cannot leave, stay in the strongest inside room. Stay until officials say it is safe.",
   "cyclone.after-all-clear.default": "After the official all-clear, look for damage and fallen lines before you move. Tell your helper you are safe. Keep devices charging and ask for help if equipment fails.",
-  "cyclone.after-all-clear.simple": "When officials say it is safe, tell your helper you are safe. Charge your devices. Ask for help if something is broken."
+  "cyclone.after-all-clear.simple": "When officials say it is safe, tell your helper you are safe. Charge your devices. Ask for help if something is broken.",
+  "cyclone.fix-home.default": "Fix the hazards you found in your home check. Start with the one on your way out.",
+  "cyclone.fix-home.narrow": "A doorway looks narrow for your wheelchair or walker. Measure it. Ask a helper how you would get out if it is blocked, and tell them now.",
+  "cyclone.fix-home.step": "There is a step or stairs at your exit. Ask a helper now to bring a ramp or to help you down, and agree who will do it.",
+  "cyclone.fix-home.clutter": "Clear the way from your bed or chair to the door. Keep it free of boxes and furniture.",
+  "cyclone.fix-home.rug": "Remove or fix loose rugs, mats and cables on your path so you cannot trip.",
+  "cyclone.fix-home.heavy": "Move heavy things from high shelves to low ones, away from where you sit or sleep.",
+  "cyclone.fix-home.glass": "Move your bed or chair away from large windows and glass, or ask a helper to help you."
 }

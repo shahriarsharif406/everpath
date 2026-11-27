@@ -14,6 +14,10 @@ import { sosCard } from "../core/sos";
 import { analytics } from "./analytics";
 import { deleteAllShares, signOutFirebase } from "./share";
 
+import { canUseCloud, makeQuota, noteCloudCall, isQuotaError } from "../core/quota";
+export const cloudQuota = makeQuota();
+export const quotaNotice = signal<string | null>(null);
+
 export type ScreenId = "home" | "plan" | "me" | "how" | "settings" | "sos" | "share";
 
 export const profile = signal<UserProfile | null>(null);
@@ -106,7 +110,14 @@ export async function refreshPlan() {
       aiEnabledRemote: t.mockAi ? true : real.aiEnabledRemote,
     };
     const mock = t.on && (t.mockAi || t.injectUnsafe);
-    const aiRun = mock ? mockRunner(t.injectUnsafe) : makeAiRunner(() => config.cloud_model);
+    const base0 = makeAiRunner(() => config.cloud_model);
+    const guarded: AiRunner = async (route, prompt, schema, timeoutMs) => {
+      const cloudy = route === "PREFER_IN_CLOUD" || route === "ONLY_IN_CLOUD";
+      if (cloudy && !canUseCloud(cloudQuota)) { quotaNotice.value = "quota"; throw new Error("quota: session cloud limit reached"); }
+      try { const r = await base0(route, prompt, schema, timeoutMs); if (r.inferenceSource === "IN_CLOUD") noteCloudCall(cloudQuota); return r; }
+      catch (e) { if (isQuotaError(e)) quotaNotice.value = "quota"; throw e; }
+    };
+    const aiRun = mock ? mockRunner(t.injectUnsafe) : guarded;
     // base plan is needed by the mock, so seed it with a quick rules-only pass
     if (mock && !plan.value) plan.value = await runPlan({ profile: p, pack: currentPack(), signal: alertSignal.value, env: { ...env, aiEnabledUser: false }, config, aiRun });
     const res = await runPlan({ profile: p, pack: currentPack(), signal: alertSignal.value, env, config, aiRun });

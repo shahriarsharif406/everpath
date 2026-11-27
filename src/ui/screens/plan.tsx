@@ -1,10 +1,11 @@
 import { useState } from "preact/hooks";
-import { activeHazard, availableHazards, busy, checklist, currentPack, hazard, phaseFilter, plan, profile, setHazard, toggleStep, alertSignal, batterySaverActive } from "../../services/state";
+import { activeHazard, availableHazards, busy, checklist, currentPack, hazard, phaseFilter, plan, profile, setHazard, toggleStep, alertSignal, batterySaverActive, quotaNotice } from "../../services/state";
 import { PHASE_ORDER, type PlanStep } from "../../core/rules-engine";
 import { stepExpiryState } from "../../core/expiry";
 import { readiness } from "../../core/readiness";
 import { planSpeech } from "../../core/tts";
 import { t } from "../../i18n";
+import { AlertReader } from "../components/alertreader";
 import { tr, currentLang } from "../i18n-hook";
 import { Chip } from "../components/chip";
 import { speak, stopSpeaking, ttsSupported } from "../components/speak";
@@ -66,7 +67,7 @@ export function PlanScreen() {
         <fieldset><legend>{tr("plan.phase")}</legend>
           <div class="chips">{(["all", ...PHASE_ORDER] as const).map((ph) => <button class={filter === ph ? "opt on" : "opt"} aria-pressed={filter === ph} onClick={() => (phaseFilter.value = ph)}>{ph === "all" ? tr("plan.phase.all") : tr(`phase.${ph}`)}</button>)}</div>
         </fieldset>
-        {alertSignal.value && <Chip tone="warn">{tr("plan.signal")}: {tr("plan.signal.test")} ({alertSignal.value.phase})</Chip>}
+        {alertSignal.value && <Chip tone="warn">{tr("plan.signal")}: {alertSignal.value.source === "READER" ? tr("ar.confirmed") : tr("plan.signal.test")} ({alertSignal.value.phase})</Chip>}
         <div class="readiness" role="group" aria-label={tr("plan.ready")}>
           <div class="meter"><span style={{ width: `${rd.score}%` }} /></div>
           <strong>{tr("plan.ready")}: {rd.score}%</strong>
@@ -78,8 +79,10 @@ export function PlanScreen() {
           {ttsSupported() && <button class="opt" onClick={stopSpeaking}>{tr("plan.stop")}</button>}
           <button class="opt" onClick={() => window.print()}>{tr("plan.print")}</button>
         </div>
+        {quotaNotice.value && <div class="banner banner-warn" role="status">{tr("quota.notice")}</div>}
         {noVoice && <div class="banner banner-warn" role="status">{tr("plan.novoice")}</div>}
       </div>
+      <AlertReader />
       <div class="split2"><div class="mainCol">
       {unverified && <div class="banner banner-warn" role="note">{tr("unverified.banner")}</div>}
       {expiring && <div class="banner banner-warn" role="note">{tr("plan.expiring")}</div>}

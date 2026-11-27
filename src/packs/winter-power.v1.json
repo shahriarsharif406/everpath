@@ -239,6 +239,75 @@
       "version": "1.0.0",
       "expiresOn": "2027-05-27",
       "reviewStatus": "pending-verification"
+    },
+    {
+      "id": "fix-home-hazards",
+      "phase": "T-48h",
+      "priority": "high",
+      "mandatory": false,
+      "fixedOrder": false,
+      "appliesIf": [
+        "Home_NarrowDoor",
+        "Home_EntryStep",
+        "Home_ClutterPath",
+        "Home_LooseRug",
+        "Home_HeavyHigh",
+        "Home_GlassNearBed"
+      ],
+      "variants": [
+        {
+          "id": "default",
+          "textKey": "winter-power.fix-home.default"
+        },
+        {
+          "id": "narrow",
+          "textKey": "winter-power.fix-home.narrow",
+          "appliesIf": [
+            "Home_NarrowDoor"
+          ]
+        },
+        {
+          "id": "step",
+          "textKey": "winter-power.fix-home.step",
+          "appliesIf": [
+            "Home_EntryStep"
+          ]
+        },
+        {
+          "id": "clutter",
+          "textKey": "winter-power.fix-home.clutter",
+          "appliesIf": [
+            "Home_ClutterPath"
+          ]
+        },
+        {
+          "id": "rug",
+          "textKey": "winter-power.fix-home.rug",
+          "appliesIf": [
+            "Home_LooseRug"
+          ]
+        },
+        {
+          "id": "heavy",
+          "textKey": "winter-power.fix-home.heavy",
+          "appliesIf": [
+            "Home_HeavyHigh"
+          ]
+        },
+        {
+          "id": "glass",
+          "textKey": "winter-power.fix-home.glass",
+          "appliesIf": [
+            "Home_GlassNearBed"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "src-ifrc"
+      ],
+      "version": "1.0.0",
+      "expiresOn": "2027-05-27",
+      "reviewStatus": "pending-verification"
     }
   ],
   "publishedOn": "2026-11-27",

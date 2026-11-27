@@ -8,6 +8,7 @@ export const TAG_ALLOW_LIST = [
   "Device_Ventilator", "Device_Oxygen", "Device_DialysisHome", "Device_PoweredWheelchair", "Device_OtherPowered",
   "Floor_Ground", "Floor_1", "Floor_2plus", "Lift_Yes", "Lift_No", "Alone_Yes", "Alone_No", "Pets_Yes",
   "Region_BD", "Region_EU", "Region_US", "Region_UK",
+  "Home_NarrowDoor", "Home_EntryStep", "Home_ClutterPath", "Home_LooseRug", "Home_HeavyHigh", "Home_GlassNearBed",
 ] as const;
 
 export const HAZARD_TOKENS: Record<HazardType, string> = {
@@ -44,6 +45,7 @@ export function profileToTags(p: UserProfile): string[] {
   t.add(p.home.livesAlone ? "Alone_Yes" : "Alone_No");
   if (p.home.pets) t.add("Pets_Yes");
   t.add(`Region_${p.region}`);
+  for (const h of p.homeCheck?.tags ?? []) if ((TAG_ALLOW_LIST as readonly string[]).includes(h) && h.startsWith("Home_")) t.add(h);
   return [...t];
 }
 

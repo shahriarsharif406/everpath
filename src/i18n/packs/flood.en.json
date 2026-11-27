@@ -21,5 +21,12 @@
   "flood.move.why": "Leaving or moving up is safer before water arrives, especially if you move slowly or use a wheelchair.",
   "flood.no-water.default": "Do not walk, wheel or drive through flood water. It can be deeper and faster than it looks.",
   "flood.no-water.simple": "Do not go into flood water. It can be deep and fast.",
-  "flood.no-water.why": "Flood water can hide danger and can sweep people and vehicles away."
+  "flood.no-water.why": "Flood water can hide danger and can sweep people and vehicles away.",
+  "flood.fix-home.default": "Fix the hazards you found in your home check. Start with the one on your way out.",
+  "flood.fix-home.narrow": "A doorway looks narrow for your wheelchair or walker. Measure it. Ask a helper how you would get out if it is blocked, and tell them now.",
+  "flood.fix-home.step": "There is a step or stairs at your exit. Ask a helper now to bring a ramp or to help you down, and agree who will do it.",
+  "flood.fix-home.clutter": "Clear the way from your bed or chair to the door. Keep it free of boxes and furniture.",
+  "flood.fix-home.rug": "Remove or fix loose rugs, mats and cables on your path so you cannot trip.",
+  "flood.fix-home.heavy": "Move heavy things from high shelves to low ones, away from where you sit or sleep.",
+  "flood.fix-home.glass": "Move your bed or chair away from large windows and glass, or ask a helper to help you."
 }

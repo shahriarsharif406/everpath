@@ -282,6 +282,75 @@
       "version": "1.0.0",
       "expiresOn": "2027-05-23",
       "reviewStatus": "pending-verification"
+    },
+    {
+      "id": "fix-home-hazards",
+      "phase": "T-48h",
+      "priority": "high",
+      "mandatory": false,
+      "fixedOrder": false,
+      "appliesIf": [
+        "Home_NarrowDoor",
+        "Home_EntryStep",
+        "Home_ClutterPath",
+        "Home_LooseRug",
+        "Home_HeavyHigh",
+        "Home_GlassNearBed"
+      ],
+      "variants": [
+        {
+          "id": "default",
+          "textKey": "flood.fix-home.default"
+        },
+        {
+          "id": "narrow",
+          "textKey": "flood.fix-home.narrow",
+          "appliesIf": [
+            "Home_NarrowDoor"
+          ]
+        },
+        {
+          "id": "step",
+          "textKey": "flood.fix-home.step",
+          "appliesIf": [
+            "Home_EntryStep"
+          ]
+        },
+        {
+          "id": "clutter",
+          "textKey": "flood.fix-home.clutter",
+          "appliesIf": [
+            "Home_ClutterPath"
+          ]
+        },
+        {
+          "id": "rug",
+          "textKey": "flood.fix-home.rug",
+          "appliesIf": [
+            "Home_LooseRug"
+          ]
+        },
+        {
+          "id": "heavy",
+          "textKey": "flood.fix-home.heavy",
+          "appliesIf": [
+            "Home_HeavyHigh"
+          ]
+        },
+        {
+          "id": "glass",
+          "textKey": "flood.fix-home.glass",
+          "appliesIf": [
+            "Home_GlassNearBed"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "src-ifrc-redcross"
+      ],
+      "version": "1.0.0",
+      "expiresOn": "2027-05-23",
+      "reviewStatus": "pending-verification"
     }
   ]
 }
