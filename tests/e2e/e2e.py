@@ -17,7 +17,7 @@ with sync_playwright() as pw:
     ctx = b.new_context(viewport={"width": 420, "height": 900}); page = ctx.new_page()
     errs = []; page.on("pageerror", lambda e: errs.append(str(e)))
     page.goto(URL + "#home"); page.wait_for_selector("h1")
-    ok("home shows 4 big buttons >=72px", all(x["height"] >= 72 for x in page.eval_on_selector_all(".big", "els=>els.map(e=>e.getBoundingClientRect().toJSON())")) and page.locator(".big").count() == 4)
+    ok("home (no profile) shows call + SOS big buttons >=72px", all(x["height"] >= 72 for x in page.eval_on_selector_all(".big", "els=>els.map(e=>e.getBoundingClientRect().toJSON())")) and page.locator(".big").count() == 2)
     ok("home call link is tel:999 (BD default)", "tel:999" in page.get_attribute("a.big.call", "href"))
     axe(page, "home")
     page.click("text=Set up my plan"); page.wait_for_selector("text=Region")
@@ -35,11 +35,13 @@ with sync_playwright() as pw:
     ok("plan opens with hash #plan", page.url.endswith("#plan"))
     ok("plan has numbered steps", page.locator(".step").count() >= 3)
     ok("unverified banner present (packs ship pending)", page.locator(".banner-warn").count() >= 1)
-    axe(page, "plan"); page.screenshot(path="/tmp/e_plan.png", full_page=True)
+    page.wait_for_timeout(1500); axe(page, "plan"); page.screenshot(path="/tmp/e_plan.png", full_page=True)
     page.locator(".step input[type=checkbox]").first.check(); page.wait_for_timeout(300)
     ok("readiness above 0 after a tick", "0%" not in page.inner_text(".readiness strong"))
     page.click("button:has-text('Cyclone')") if page.locator("button:has-text('Cyclone')").count() else None
     page.click("button:has-text('48 hours before')"); ok("phase filter limits phases", page.locator(".phase").count() == 1)
+    page.goto(URL + "#home"); page.wait_for_selector(".actionBar"); page.wait_for_timeout(1500); page.screenshot(path="/tmp/e_home_profile.png")
+    ok("home with profile shows 4 actions >=72px", page.locator(".big.act").count() == 4 and all(x["height"] >= 72 for x in page.eval_on_selector_all(".big.act", "els=>els.map(e=>e.getBoundingClientRect().toJSON())")))
     for h, name in (("me", "me"), ("how", "how"), ("settings", "settings"), ("sos", "sos")):
         page.goto(URL + "#" + h); page.wait_for_selector("main h1"); page.wait_for_timeout(250); axe(page, name)
         ok(f"focus lands on h1 for #{h}", page.evaluate("document.activeElement && document.activeElement.tagName") in ("H1", "BODY"))

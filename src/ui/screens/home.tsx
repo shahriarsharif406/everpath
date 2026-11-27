@@ -24,19 +24,20 @@ export function Home() {
     setNoVoice(!speak(text, lang));
   };
   return (
-    <section aria-labelledby="home-h">
-      <div class="glass heroText"><h1 id="home-h" tabIndex={-1} class="display">{tr("home.title")}</h1>
-        {vaultStatus.value === "locked" && <p class="lede">{tr("home.locked")}</p>}</div>
-      <div class="bigGrid" style={{ marginTop: "1rem" }}>
-        <a class="big call" href={`tel:${em.numbers[0]}`} onClick={buzz}><span class="bigIcon" aria-hidden="true">☎</span>{tr("home.call", { n: em.numbers[0]! })}
-          {em.numbers.length > 1 && <small>{em.numbers.slice(1).join(" / ")}</small>}</a>
-        <button class="big" disabled={!p || vaultStatus.value === "locked"} onClick={() => { buzz(); navigate("plan"); }}><span class="bigIcon" aria-hidden="true">➜</span>{tr("home.plan")}</button>
-        <button class="big" onClick={() => { buzz(); navigate("sos"); }}><span class="bigIcon" aria-hidden="true">✚</span>{tr("home.sos")}</button>
-        <button class="big" disabled={!p || vaultStatus.value === "locked"} onClick={read}><span class="bigIcon" aria-hidden="true">♪</span>{tr("home.read")}</button>
+    <section aria-labelledby="home-h" class="homeWrap">
+      <div class="homeHero">
+        <div class="glass heroText"><h1 id="home-h" tabIndex={-1} class="display">{tr("home.title")}</h1>
+          {vaultStatus.value === "locked" && <p class="lede">{tr("home.locked")}</p>}
+          {!p && vaultStatus.value !== "locked" && <button class="btn heroCta" onClick={() => navigate("plan")}>{tr("home.setup")}</button>}
+          {!em.verified && <p class="hint light">{em.numbers.join(" / ")} · confirm locally</p>}</div>
+        <div class="actionBar" role="group" aria-label={tr("home.title")}>
+          <a class="big act call" href={`tel:${em.numbers[0]}`} onClick={buzz}><span class="bigIcon" aria-hidden="true">☎</span><span class="actTxt">{tr("home.call", { n: em.numbers[0]! })}{em.numbers.length > 1 && <small>{em.numbers.slice(1).join(" / ")}</small>}</span></a>
+          <button class="big act" onClick={() => { buzz(); navigate("sos"); }}><span class="bigIcon" aria-hidden="true">✚</span><span class="actTxt">{tr("home.sos")}</span></button>
+          {p && <button class="big act" disabled={vaultStatus.value === "locked"} onClick={() => { buzz(); navigate("plan"); }}><span class="bigIcon" aria-hidden="true">➜</span><span class="actTxt">{tr("home.plan")}</span></button>}
+          {p && <button class="big act" disabled={vaultStatus.value === "locked"} onClick={read}><span class="bigIcon" aria-hidden="true">♪</span><span class="actTxt">{tr("home.read")}</span></button>}
+        </div>
       </div>
       {noVoice && <div class="banner banner-warn" role="status">{tr("plan.novoice")}</div>}
-      {!em.verified && <p class="hint light">{em.numbers.join(" / ")} · confirm locally</p>}
-      {!p && vaultStatus.value !== "locked" && <button class="btn" onClick={() => navigate("plan")}>{tr("home.setup")}</button>}
       {p && vaultStatus.value !== "locked" && <><h2 class="secTitle">{tr("shell.overview")}</h2><Widgets /></>}
       <span hidden>{hazard.value}{currentPack().id}</span>
     </section>
