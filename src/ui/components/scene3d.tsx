@@ -244,12 +244,40 @@ export function Scene3D() {
         }
         rock.count = nr; scene.add(rock);
 
-        // ---------- gulls ----------
-        const gullMat = new THREE.MeshBasicMaterial({ color: 0xf6f1ea, side: THREE.DoubleSide, fog: false });
-        const gulls = Array.from({ length: 5 }, (_, i) => {
-          const g = new THREE.Group(), mk = (s: number) => { const geo = new THREE.PlaneGeometry(0.55, 0.12); geo.translate(0.27 * s, 0, 0); const m = new THREE.Mesh(geo, gullMat); g.add(m); return m; };
-          const L = mk(-1), R = mk(1); scene.add(g); return { g, L, R, r: 5 + i * 1.8, h: 8 + (i % 3) * 1.6, ph: i * 1.3, sp: 0.18 + i * 0.03 };
-        });
+        // ---------- gulls: body, head, beak, tail, two-segment wings (arm + hand with dark tips) ----------
+        const gullWhite = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.8, side: THREE.DoubleSide });
+        const gullGrey = new THREE.MeshStandardMaterial({ color: 0xa9b1ba, roughness: 0.85, side: THREE.DoubleSide });
+        const gullTip = new THREE.MeshStandardMaterial({ color: 0x23262b, roughness: 0.9, side: THREE.DoubleSide });
+        const beakMat = new THREE.MeshStandardMaterial({ color: 0xf0b324, roughness: 0.6 });
+        const tri = (pts: number[][]) => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pts.flat(), 3)); g.setIndex(pts.length === 4 ? [0, 1, 2, 0, 2, 3] : [0, 1, 2]); g.computeVertexNormals(); return g; };
+        // right wing in local space (x outward, z forward); the left wing is the mirror image
+        const armGeo = tri([[0, 0, 0.16], [0.5, 0, 0.1], [0.5, 0, -0.14], [0, 0, -0.2]]);
+        const handGeo = tri([[0, 0, 0.1], [0.62, 0, -0.18], [0.5, 0, -0.17], [0, 0, -0.14]]);
+        const tipGeo = tri([[0.42, 0, -0.04], [0.8, 0, -0.26], [0.56, 0, -0.17]]);
+        const makeWing = (side: number) => {
+          const shoulder = new THREE.Group(), elbow = new THREE.Group(); elbow.position.x = 0.5 * side; shoulder.add(elbow);
+          const arm = new THREE.Mesh(armGeo, gullWhite), hand = new THREE.Mesh(handGeo, gullGrey), tip = new THREE.Mesh(tipGeo, gullTip);
+          if (side < 0) { arm.scale.x = hand.scale.x = tip.scale.x = -1; }
+          shoulder.add(arm); hand.position.x = 0; elbow.add(hand, tip); hand.position.x = 0; tip.position.x = 0; return { shoulder, elbow };
+        };
+        const makeGull = () => {
+          const g = new THREE.Group(), body = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 10), gullWhite); body.scale.set(0.8, 0.75, 2.0); g.add(body);
+          const head = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 10), gullWhite); head.position.set(0, 0.04, 0.34); g.add(head);
+          const beak = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.17, 8), beakMat); beak.rotation.x = Math.PI / 2; beak.position.set(0, 0.02, 0.5); g.add(beak);
+          const tail = new THREE.Mesh(tri([[-0.1, 0, -0.28], [0.1, 0, -0.28], [0.06, 0, -0.62], [-0.06, 0, -0.62]]), gullWhite); g.add(tail);
+          const R = makeWing(1), L = makeWing(-1); R.shoulder.position.set(0.06, 0.05, 0.08); L.shoulder.position.set(-0.06, 0.05, 0.08); g.add(R.shoulder, L.shoulder);
+          g.scale.setScalar(0.72); g.rotation.order = "YXZ"; scene.add(g); return { g, R, L };
+        };
+        const gulls = Array.from({ length: 5 }, (_, i) => ({ ...makeGull(), r: 5.5 + i * 1.9, h: 8 + (i % 3) * 1.7, ph: i * 1.3, sp: (0.14 + i * 0.025) * (i % 2 ? -1 : 1), flapRate: 4.2 + i * 0.35 }));
+        const poseGull = (o: (typeof gulls)[number], t: number, i: number) => {
+          const a = t * o.sp + o.ph, cx = LX, cz = LZ + 2, rx = o.r, rz = o.r * 0.8;
+          o.g.position.set(cx + Math.cos(a) * rx, o.h + Math.sin(t * 0.6 + i) * 0.35, cz + Math.sin(a) * rz);
+          const dir = Math.sign(o.sp) || 1, tx = -Math.sin(a) * rx * dir, tz = Math.cos(a) * rz * dir;
+          o.g.rotation.y = Math.atan2(tx, tz); o.g.rotation.z = dir > 0 ? 0.3 : -0.3; o.g.rotation.x = 0.04 + Math.sin(t * 0.9 + i) * 0.04;
+          const soar = Math.max(0, Math.sin(t * 0.35 + o.ph * 2)), amp = 0.12 + 0.5 * (1 - soar * 0.85), ph = t * o.flapRate + i;
+          const f = Math.sin(ph) * amp, lag = Math.sin(ph - 0.9) * amp * 0.8;
+          o.R.shoulder.rotation.z = 0.08 + f; o.L.shoulder.rotation.z = -(0.08 + f); o.R.elbow.rotation.z = lag * 0.9 + 0.18; o.L.elbow.rotation.z = -(lag * 0.9 + 0.18);
+        };
 
         // ---------- camera flight ----------
         const camPts = [[-8.5, 3.0, 13.5], [-6, 3.6, 6], [-3, 5.8, -2], [2.5, 8.8, -9], [4.5, 10.6, -11.5]].map(([x, y, z]) => new THREE.Vector3(x!, y!, z!));
@@ -272,8 +300,8 @@ export function Scene3D() {
           if (!still) {
             beams.rotation.y = t * 0.7; halo.scale.setScalar(1 + Math.sin(t * 2.0) * 0.1);
             lanternDots.forEach((m, i) => m.scale.setScalar(0.9 + Math.sin(t * 2.4 + i * 0.9) * 0.18));
-            gulls.forEach((o, i) => { const a = t * o.sp + o.ph; o.g.position.set(LX + Math.cos(a) * o.r, o.h + Math.sin(t * 0.7 + i) * 0.4, LZ + Math.sin(a) * o.r * 0.8 + 2); o.g.rotation.y = -a + Math.PI / 2; const f = Math.sin(t * 5 + i) * 0.55; o.L.rotation.z = -f; o.R.rotation.z = f; });
-          } else gulls.forEach((o, i) => { const a = o.ph; o.g.position.set(LX + Math.cos(a) * o.r, o.h, LZ + Math.sin(a) * o.r * 0.8 + 2); o.g.rotation.y = -a + Math.PI / 2; void i; });
+            gulls.forEach((o, i) => poseGull(o, t, i));
+          } else gulls.forEach((o, i) => poseGull(o, 0, i));
           renderer.render(scene, camera);
           if (!still) raf = requestAnimationFrame(frame);
         };
