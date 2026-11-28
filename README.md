@@ -38,3 +38,10 @@ Known gaps: pack sources are TODO-verify and all steps ship `pending-verificatio
 
 ## Testing Gemini Nano
 `public/nano-check.html` is a Firebase-free probe. `scripts/make-tester-pack.sh` builds `everpath-tester.zip` for a person with a Nano-capable laptop; their steps are in `docs/TESTER-GUIDE.md`, yours in `docs/HANDOFF-BN.md`. Plan-to-code audit: `docs/TRACEABILITY.md`.
+
+## Added 2026-11-28
+- **Check my home** (Me screen): photo is read on the device (Gemini Nano) and returns only closed-list tags that you confirm; the photo is never saved. Cloud only after a per-photo tap. Checklist fallback.
+- **Read a warning** (My plan): paste an official warning; on-device or keyword reading suggests a stage; you confirm; it never lowers urgency by itself.
+- **Cloud quota guard**: 12 cloud calls per session, then the verified plan with a notice.
+- **Native apps**: `android/` (Kotlin/Compose) and `ios/` (SwiftUI) share the same pack JSON via `scripts/sync-native.sh`. Untested, see their READMEs.
+- Docs: `docs/IMPACT-FACTS.md` (cited numbers), `docs/SOURCE-REVIEW.md` (human review sheet), `docs/HOSTING.md`.
