@@ -5,6 +5,7 @@ import json, glob
 SEEN = {  # source id suffix -> (title, url)
  "ready-disability": ("Ready.gov: People with Disabilities", "https://www.ready.gov/disability"),
  "us-ready-disability": ("Ready.gov: People with Disabilities", "https://www.ready.gov/disability"),
+ "us-ready-flood": ("Ready.gov: Floods", "https://www.ready.gov/floods"),
  "ready-heat": ("Ready.gov: Extreme Heat", "https://www.ready.gov/heat"),
  "who-heat": ("WHO: Climate change, heat and health (fact sheet)", "https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health"),
  "bd-cpp": ("Bangladesh Red Crescent Society: Cyclone Preparedness Programme (CPP)", "https://bdrcs.org/cyclone-preparedness-programm-cpp/"),

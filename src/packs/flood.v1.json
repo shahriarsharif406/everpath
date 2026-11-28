@@ -23,8 +23,8 @@
     {
       "id": "src-us-ready-flood",
       "authority": "FEMA / Ready.gov",
-      "title": "Floods (TODO-verify exact title)",
-      "url": "TODO-verify: https://www.ready.gov/... (flood page)",
+      "title": "Ready.gov: Floods",
+      "url": "https://www.ready.gov/floods",
       "country": "US",
       "licenceNote": "Paraphrased; US federal content"
     },
