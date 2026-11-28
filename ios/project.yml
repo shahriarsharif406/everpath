@@ -1,0 +1,17 @@
+# XcodeGen spec: run `brew install xcodegen && xcodegen` in this folder to create Everpath.xcodeproj. NOT yet run.
+name: Everpath
+options: { bundleIdPrefix: app.everpath, deploymentTarget: { iOS: "26.0" } }
+packages:
+  Firebase: { url: https://github.com/firebase/firebase-ios-sdk, from: 12.13.0 }
+targets:
+  Everpath:
+    type: application
+    platform: iOS
+    sources: [Everpath]
+    resources: [Everpath/Resources]
+    dependencies:
+      - package: Firebase
+        product: FirebaseAILogic
+      - package: Firebase
+        product: FirebaseAppCheck
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.everpath.Everpath, GENERATE_INFOPLIST_FILE: YES } }

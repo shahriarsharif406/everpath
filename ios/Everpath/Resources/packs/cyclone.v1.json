@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "id": "cyclone",
+  "hazard": "cyclone",
+  "version": "1.0.0",
+  "regions": [
+    "BD",
+    "US",
+    "EU",
+    "UK"
+  ],
+  "languages": [
+    "en",
+    "bn"
+  ],
+  "title": {
+    "textKey": "cyclone.title"
+  },
+  "disclaimerKey": "common.disclaimer.official",
+  "sources": [
+    {
+      "id": "src-bd-cpp",
+      "authority": "Cyclone Preparedness Programme (CPP), Bangladesh",
+      "title": "Bangladesh Red Crescent Society: Cyclone Preparedness Programme (CPP)",
+      "url": "https://bdrcs.org/cyclone-preparedness-programm-cpp/",
+      "country": "BD",
+      "licenceNote": "Paraphrased; not quoted"
+    },
+    {
+      "id": "src-ready-hurricane",
+      "authority": "FEMA / Ready.gov",
+      "title": "Hurricanes (TODO-verify exact title)",
+      "url": "TODO-verify: https://www.ready.gov/... (hurricane page)",
+      "country": "US",
+      "licenceNote": "Paraphrased; not quoted"
+    },
+    {
+      "id": "src-ready-disability",
+      "authority": "FEMA / Ready.gov",
+      "title": "Ready.gov: People with Disabilities",
+      "url": "https://www.ready.gov/disability",
+      "country": "US",
+      "licenceNote": "Paraphrased; not quoted"
+    },
+    {
+      "id": "src-ifrc",
+      "authority": "Red Cross / Red Crescent (IFRC or national society)",
+      "title": "TODO-verify (preparedness guidance)",
+      "url": "TODO-verify: (official Red Cross / Red Crescent page)",
+      "country": "INT",
+      "licenceNote": "Paraphrased; not quoted"
+    }
+  ],
+  "steps": [
+    {
+      "id": "follow-signals",
+      "phase": "T-48h",
+      "priority": "critical",
+      "mandatory": true,
+      "fixedOrder": true,
+      "variants": [
+        {
+          "id": "default",
+          "textKey": "cyclone.follow-signals.default"
+        },
+        {
+          "id": "simple",
+          "textKey": "cyclone.follow-signals.simple",
+          "appliesIf": [
+            "Cognitive_SimpleLanguage"
+          ]
+        },
+        {
+          "id": "deaf",
+          "textKey": "cyclone.follow-signals.deaf",
+          "appliesIf": [
+            "Hearing_Deaf"
+          ]
+        },
+        {
+          "id": "blind",
+          "textKey": "cyclone.follow-signals.blind",
+          "appliesIf": [
+            "Vision_Blind"
+          ]
+        }
+      ],
+      "explanationKeys": [
+        "cyclone.follow-signals.why"
+      ],
+      "sourceIds": [
+        "src-bd-cpp",
+        "src-ready-hurricane"
+      ],
+      "version": "1.0.0",
+      "expiresOn": "2027-05-27",
+      "reviewStatus": "pending-verification"
+    },
+    {
+      "id": "arrange-shelter-help",
+      "phase": "T-24h",
+      "priority": "critical",
+      "mandatory": true,
+      "fixedOrder": false,
+      "appliesIf": [
+        "Mobility_WheelchairManual",
+        "Mobility_WheelchairPowered",
+        "Mobility_Walker",
+        "Mobility_LimitedStairs",
+        "Alone_Yes",
+        "Device_Ventilator",
+        "Device_Oxygen",
+        "Device_DialysisHome",
+        "Device_PoweredWheelchair",
+        "Device_OtherPowered",
+        "Vision_Blind",
+        "Cognitive_SupportPerson"
+      ],
+      "variants": [
+        {
+          "id": "default",
+          "textKey": "cyclone.arrange-shelter-help.default"
+        },
+        {
+          "id": "alone",
+          "textKey": "cyclone.arrange-shelter-help.alone",
+          "appliesIf": [
+            "Alone_Yes"
+          ]
+        },
+        {
+          "id": "speech",
+          "textKey": "cyclone.arrange-shelter-help.speech",
+          "appliesIf": [
+            "Speech_None"
+          ]
+        }
+      ],
+      "explanationKeys": [
+        "cyclone.arrange-shelter-help.why"
+      ],
+      "sourceIds": [
+        "src-bd-cpp",
+        "src-ready-disability",
+        "src-ifrc"
+      ],
+      "version": "1.0.0",
+      "expiresOn": "2027-05-27",
+      "reviewStatus": "pending-verification"
+    },
+    {
+      "id": "power-backup-shelter",
+      "phase": "T-24h",
+      "priority": "critical",
+      "mandatory": true,
+      "fixedOrder": false,
+      "appliesIf": [
+        "Device_Ventilator",
+        "Device_Oxygen",
+        "Device_DialysisHome",
+        "Device_PoweredWheelchair",
+        "Device_OtherPowered"
+      ],
+      "variants": [
+        {
+          "id": "default",
+          "textKey": "cyclone.power-backup-shelter.default"
+        },
+        {
+          "id": "ventilator",
+          "textKey": "cyclone.power-backup-shelter.ventilator",
+          "appliesIf": [
+            "Device_Ventilator"
+          ]
+        }
+      ],
+      "explanationKeys": [
+        "cyclone.power-backup-shelter.why"
+      ],
+      "sourceIds": [
+        "src-ready-disability",
+        "src-bd-cpp"
+      ],
+      "version": "1.0.0",
+      "expiresOn": "2027-05-27",
+      "reviewStatus": "pending-verification"
+    },
+    {
+      "id": "dry-bag-medicine",
+      "phase": "T-24h",
+      "priority": "high",
+      "mandatory": false,
+      "fixedOrder": false,
+      "variants": [
+        {
+          "id": "default",
+          "textKey": "cyclone.dry-bag-medicine.default"
+        },
+        {
+          "id": "simple",
+          "textKey": "cyclone.dry-bag-medicine.simple",
+          "appliesIf": [
+            "Cognitive_SimpleLanguage"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "src-bd-cpp",
+        "src-ready-hurricane"
+      ],
+      "version": "1.0.0",
+      "expiresOn": "2027-05-27",
+      "reviewStatus": "pending-verification"
+    },
+    {
+      "id": "leave-early",
+      "phase": "T-6h",
+      "priority": "critical",
+      "mandatory": true,
+      "fixedOrder": false,
+      "variants": [
+        {
+          "id": "default",
+          "textKey": "cyclone.leave-early.default"
+        },
+        {
+          "id": "mobility-wheelchairmanual",
+          "textKey": "cyclone.leave-early.mobility",
+          "appliesIf": [
+            "Mobility_WheelchairManual"
+          ]
+        },
+        {
+          "id": "mobility-wheelchairpowered",
+          "textKey": "cyclone.leave-early.mobility",
+          "appliesIf": [
+            "Mobility_WheelchairPowered"
+          ]
+        },
+        {
+          "id": "mobility-walker",
+          "textKey": "cyclone.leave-early.mobility",
+          "appliesIf": [
+            "Mobility_Walker"
+          ]
+        },
+        {
+          "id": "mobility-limitedstairs",
+          "textKey": "cyclone.leave-early.mobility",
+          "appliesIf": [
+            "Mobility_LimitedStairs"
+          ]
+        }
+      ],
+      "explanationKeys": [
+        "cyclone.leave-early.why"
+      ],
+      "sourceIds": [
+        "src-bd-cpp",
+        "src-ready-disability"
+      ],
+      "version": "1.0.0",
+      "expiresOn": "2027-05-27",
+      "reviewStatus": "pending-verification"
+    },
+    {
+      "id": "shelter-in-place",
+      "phase": "now",
+      "priority": "critical",
+      "mandatory": true,
+      "fixedOrder": true,
+      "variants": [
+        {
+          "id": "default",
+          "textKey": "cyclone.shelter-in-place.default"
+        },
+        {
+          "id": "simple",
+          "textKey": "cyclone.shelter-in-place.simple",
+          "appliesIf": [
+            "Cognitive_SimpleLanguage"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "src-bd-cpp",
+        "src-ready-hurricane"
+      ],
+      "version": "1.0.0",
+      "expiresOn": "2027-05-27",
+      "reviewStatus": "pending-verification"
+    },
+    {
+      "id": "after-all-clear",
+      "phase": "after",
+      "priority": "high",
+      "mandatory": false,
+      "fixedOrder": false,
+      "variants": [
+        {
+          "id": "default",
+          "textKey": "cyclone.after-all-clear.default"
+        },
+        {
+          "id": "simple",
+          "textKey": "cyclone.after-all-clear.simple",
+          "appliesIf": [
+            "Cognitive_SimpleLanguage"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "src-bd-cpp",
+        "src-ifrc"
+      ],
+      "version": "1.0.0",
+      "expiresOn": "2027-05-27",
+      "reviewStatus": "pending-verification"
+    },
+    {
+      "id": "fix-home-hazards",
+      "phase": "T-48h",
+      "priority": "high",
+      "mandatory": false,
+      "fixedOrder": false,
+      "appliesIf": [
+        "Home_NarrowDoor",
+        "Home_EntryStep",
+        "Home_ClutterPath",
+        "Home_LooseRug",
+        "Home_HeavyHigh",
+        "Home_GlassNearBed"
+      ],
+      "variants": [
+        {
+          "id": "default",
+          "textKey": "cyclone.fix-home.default"
+        },
+        {
+          "id": "narrow",
+          "textKey": "cyclone.fix-home.narrow",
+          "appliesIf": [
+            "Home_NarrowDoor"
+          ]
+        },
+        {
+          "id": "step",
+          "textKey": "cyclone.fix-home.step",
+          "appliesIf": [
+            "Home_EntryStep"
+          ]
+        },
+        {
+          "id": "clutter",
+          "textKey": "cyclone.fix-home.clutter",
+          "appliesIf": [
+            "Home_ClutterPath"
+          ]
+        },
+        {
+          "id": "rug",
+          "textKey": "cyclone.fix-home.rug",
+          "appliesIf": [
+            "Home_LooseRug"
+          ]
+        },
+        {
+          "id": "heavy",
+          "textKey": "cyclone.fix-home.heavy",
+          "appliesIf": [
+            "Home_HeavyHigh"
+          ]
+        },
+        {
+          "id": "glass",
+          "textKey": "cyclone.fix-home.glass",
+          "appliesIf": [
+            "Home_GlassNearBed"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "src-ifrc"
+      ],
+      "version": "1.0.0",
+      "expiresOn": "2027-05-27",
+      "reviewStatus": "pending-verification"
+    }
+  ],
+  "publishedOn": "2026-11-27",
+  "reviewDueOn": "2027-05-27"
+}

@@ -42,8 +42,8 @@ export function AlertReader() {
   };
 
   return (
-    <div class="card stack noprint" aria-labelledby="ar-h">
-      <h2 id="ar-h">{tr("ar.title")}</h2>
+    <details class="card stack noprint" open={!!sug || !!msg}>
+      <summary><h2 id="ar-h" style="display:inline">{tr("ar.title")}</h2></summary>
       <p class="hint">{tr("ar.hint")}</p>
       <label>{tr("ar.paste")}<textarea rows={3} maxLength={MAX_ALERT_CHARS} value={text} onInput={(e) => setText((e.target as HTMLTextAreaElement).value)} /></label>
       <div class="chips"><button class="opt on" disabled={busy || !text.trim()} onClick={() => void read()}>{tr("ar.read")}</button></div>
@@ -55,6 +55,6 @@ export function AlertReader() {
         <div class="chips"><button class="opt on" disabled={!sug.phase || !(sug.hazard ?? pickH)} onClick={apply}>{tr("ar.apply")}</button><button class="opt" onClick={() => setSug(null)}>{tr("ar.cancel")}</button></div>
       </div>}
       <p class="hint" aria-live="polite">{msg}</p>
-    </div>
+    </details>
   );
 }
