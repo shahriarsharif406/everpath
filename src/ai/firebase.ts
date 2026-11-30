@@ -1,5 +1,5 @@
 import { initializeApp, type FirebaseApp } from "firebase/app";
-import { initializeAppCheck, ReCaptchaV3Provider, type AppCheck } from "firebase/app-check";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider, type AppCheck } from "firebase/app-check";
 import { getAuth, signInAnonymously } from "firebase/auth";
 import { fetchAndActivate, getRemoteConfig, getValue } from "firebase/remote-config";
 import type { RouterConfig } from "../core/router";
@@ -41,7 +41,7 @@ export function initAppCheck(): AppCheck | null {
   }
   const key = env.VITE_RECAPTCHA_SITE_KEY as string | undefined;
   if (!key) return null;
-  appCheck = initializeAppCheck(a, { provider: new ReCaptchaV3Provider(key), isTokenAutoRefreshEnabled: true });
+  appCheck = initializeAppCheck(a, { provider: new ReCaptchaEnterpriseProvider(key), isTokenAutoRefreshEnabled: true });
   return appCheck;
 }
 
